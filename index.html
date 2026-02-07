@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velocity Run</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body { scroll-behavior:smooth; }
+.product-card { transition:.3s; }
+.product-card:hover { transform:translateY(-5px); }
+.badge-custom { position:absolute; top:10px; left:10px; }
+.hero-text { background:rgba(0,0,0,.55); padding:2rem; border-radius:12px; }
+.category { display:none; }
+.category.active { display:block; }
+.hero-text {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    padding: 3rem;
+    border-radius: 20px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 3rem;
+    height: 3rem;
+    background-color: rgba(220, 53, 69, 0.7); 
+    border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-light bg-light fixed-top shadow-sm">
+  <div class="container">
+    <span class="navbar-brand fw-bold">Velocity Run</span>
+    <button class="btn btn-danger position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+      🛒 Carrito
+      <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark">
+        0
+      </span>
+    </button>
+  </div>
+</nav>
+
+<div style="height:70px"></div>
+
+
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&h=700&fit=crop" class="d-block w-100" style="height: 75vh; object-fit: cover;">
+      <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+        <div class="hero-text text-center">
+          <h1 class="display-3 fw-bold">Velocity Ultra</h1>
+          <p class="fs-4">Domina el asfalto con la máxima tecnología.</p>
+          <h2 class="mb-4">$99.99</h2>
+          <a href="#catalogo" class="btn btn-danger btn-lg px-5">Comprar Ahora</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=1600&h=700&fit=crop" class="d-block w-100" style="height: 75vh; object-fit: cover;">
+      <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+        <div class="hero-text text-center">
+          <h1 class="display-3 fw-bold">Velocity Air Flow</h1>
+          <p class="fs-4">Ligereza y explosividad en cada zancada.</p>
+          <h2 class="mb-4">$109.99</h2>
+          <a href="#catalogo" class="btn btn-danger btn-lg px-5">Ver Detalles</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" style="height: 75vh; object-fit: cover;">
+      <div class="carousel-caption d-flex align-items-center justify-content-center h-100">
+        <div class="hero-text text-center">
+          <h1 class="display-3 fw-bold">Velocity Sprint</h1>
+          <p class="fs-4">Máximo amortiguamiento para largas distancias.</p>
+          <h2 class="mb-4">$200.99</h2>
+          <a href="#catalogo" class="btn btn-danger btn-lg px-5">Lo quiero</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+
+
+<section class="container py-5" id="catalogo">
+<h2 class="text-center fw-bold mb-4">Catálogo por Estilos</h2>
+
+
+<div class="d-flex justify-content-center gap-2 mb-5 flex-wrap">
+  <button class="btn btn-danger" onclick="showCategory('running')">Running</button>
+  <button class="btn btn-outline-danger" onclick="showCategory('training')">Entrenamiento</button>
+  <button class="btn btn-outline-danger" onclick="showCategory('lifestyle')">Lifestyle</button>
+  <button class="btn btn-outline-danger" onclick="showCategory('special')">Edición Especial</button>
+</div>
+
+
+<div id="running" class="category active">
+<div class="row g-4">
+<script>
+const running = [
+  { name: "Run Pro", img: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", price: 139.99  },
+  { name: "Air Flow", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", price: 109.99 },
+  { name: "Sprint", img: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", price: 200.99 },
+  { name: "Ultra", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", price: 99.99 },
+  { name: "Marathon", img: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", price: 89.99 },
+  { name: "Pace", img: "https://images.unsplash.com/photo-1662411198835-c5a151d2af9e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzF8fG5pa2UlMjBydW5pbmd8ZW58MHx8MHx8fDA%3D", price: 119.99 },
+  { name: "Speed", img: "https://images.unsplash.com/photo-1585147877975-6acd0a929a46?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzl8fG5pa2UlMjBydW5pbmd8ZW58MHx8MHx8fDA%3D", price: 239.99 },
+  { name: "Road", img: "https://images.unsplash.com/photo-1617182773316-d005fadbfd68?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTB8fG5pa2UlMjBydW5pbmd8ZW58MHx8MHx8fDA%3D", price: 119.99 },
+  { name: "Cloud", img: "https://images.unsplash.com/photo-1582588678413-dbf45f4823e9?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTl8fG5pa2UlMjBydW5pbmd8ZW58MHx8MHx8fDA%3D", price: 109.99 },
+  { name: "Nitro", img: "https://images.unsplash.com/photo-1602231379593-b85a472e3c99?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nzd8fG5pa2UlMjBydW5pbmd8ZW58MHx8MHx8fDA%3D", price: 99.99 },
+  { name: "Prime", img: "https://images.unsplash.com/photo-1656944227480-98180d2a5155?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODF8fG5pa2UlMjBydW5pbmd8ZW58MHx8MHx8fDA%3D", price: 112.99 },
+  { name: "Elite", img: "https://images.unsplash.com/photo-1735313476768-d0ee86325fff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTA3fHxuaWtlJTIwcnVuaW5nfGVufDB8fDB8fHww", price: 133.99 }
+];
+
+document.write(
+  running.map(p => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card position-relative">
+        <span class="badge bg-success badge-custom">Más vendido</span>
+        <img src="${p.img}" class="card-img-top" style="height:200px; object-fit:cover;" onerror="this.src='https://via.placeholder.com/400'">
+        <div class="card-body text-center">
+          <h6>Velocity ${p.name}</h6>
+          <p class="fw-bold">$${p.price.toFixed(2)}</p> 
+          <button 
+            class="btn btn-outline-danger w-100" 
+            onclick="addToCart('Velocity ${p.name}', ${p.price})"> 
+            Añadir al Carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("")
+);
+</script>
+
+</div>
+</div>
+
+
+<div id="training" class="category">
+<div class="row g-4">
+<script>
+const training = [
+  { name: "Train Max", img: "https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YWRpZGFzJTIwcnVuaW5nfGVufDB8fDB8fHww", price: 199.99 },
+  { name: "Power", img: "https://images.unsplash.com/photo-1613972798759-e677d3fb640f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWRpZGFzJTIwcnVuaW5nfGVufDB8fDB8fHww", price: 200.99 },
+  { name: "Flex", img: "https://images.unsplash.com/photo-1691067951700-138ca8f4841f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 130 },
+  { name: "Core", img: "https://images.unsplash.com/photo-1578314921455-34dd4626b38d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzN8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 250 },
+  { name: "Strong", img: "https://images.unsplash.com/photo-1562183241-b937e95585b6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDd8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 199 },
+  { name: "Active", img: "https://images.unsplash.com/photo-1719759674376-a001dc166cb6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NTd8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 430 },
+  { name: "Lift", img: "https://images.unsplash.com/photo-1721819269041-e14fc6c95eb8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NjR8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 122 },
+  { name: "Force", img: "https://images.unsplash.com/photo-1607861716497-e65ab29fc7ac?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzN8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 200 },
+  { name: "Hybrid", img: "https://images.unsplash.com/photo-1656057903797-175389ce695d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODF8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 120 },
+  { name: "Gym Pro", img: "https://images.unsplash.com/photo-1584545284372-f22510eb7c26?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8ODV8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 99 },
+  { name: "Control", img: "https://images.unsplash.com/photo-1651013691313-81b822df0044?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTh8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 120 },
+  { name: "Endure", img: "https://images.unsplash.com/photo-1726312045271-63d746467b48?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTB8fGFkaWRhcyUyMHJ1bmluZ3xlbnwwfHwwfHx8MA%3D%3D", price: 250 }
+];
+
+document.write(
+  training.map(p => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card">
+        <img src="${p.img}" class="card-img-top" style="height:200px; object-fit:cover;" onerror="this.src='https://via.placeholder.com/400'">
+        <div class="card-body text-center">
+          <h6>Velocity ${p.name}</h6>
+          <p class="fw-bold">$${p.price.toFixed(2)}</p>
+          <button
+            class="btn btn-outline-danger w-100"
+            onclick="addToCart('Velocity ${p.name}', ${p.price})">
+            Añadir al Carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("")
+);
+</script>
+
+</div>
+</div>
+
+
+<div id="lifestyle" class="category">
+<div class="row g-4">
+<script>
+const lifestyle = [
+  { name: "Urban", img: "https://media.istockphoto.com/id/2212659031/es/foto/par-de-zapatillas-deportivas-para-correr-sobre-fondo-blanco.webp?a=1&b=1&s=612x612&w=0&k=20&c=xlangDRHS_lNz9ucBElJ3WeQA92Ndkvt7SpwgJI7vWA=", price: 332 },
+  { name: "Street", img: "https://media.istockphoto.com/id/2222320816/photo/sport-running-shoes-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=lilMllEgyWNkx3WJvTOpKKP37MiYC1WcO68EgSjnwwQ=", price: 210 },
+  { name: "Casual", img: "https://media.istockphoto.com/id/2215077612/photo/casual-shoes-isolated-on-white-background-sport-running-sneakers.jpg?s=612x612&w=0&k=20&c=cv2aqeYgnwIohQl_MvTW-qa0kL-6AS9BIKLFd6i5XnQ=",price: 332 },
+  { name: "Flex", img: "https://media.istockphoto.com/id/1453810805/photo/running-shoes.jpg?s=612x612&w=0&k=20&c=kMXWxhaXOhJ8pzA_Ntis6D6QoAH4jHbV6DOkOggVIUM=", price: 120 },
+  { name: "Daily", img: "https://media.istockphoto.com/id/2029879472/photo/a-pair-of-modern-running-sneakers-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=K1oJHzKSs89eE7uvq5-ngGFQfpRQXt62EL3JSrWvhOM=", price: 122 },
+  { name: "Move", img: "https://media.istockphoto.com/id/2219804246/photo/pair-of-green-sport-shoes.jpg?s=612x612&w=0&k=20&c=t20y36mbvnqALweN9MUsoFVVNbtlrWRq75BeBUejW-k=", price: 145 },
+  { name: "Flow", img: "https://media.istockphoto.com/id/2149951279/photo/a-pair-of-sneakers-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=-woH4zk3o7MQ3XqffnpDPzGwY7I2_02xkwrIjQ56qOc=", price: 321 },
+  { name: "City", img: "https://media.istockphoto.com/id/1407127841/photo/white-sneaker-with-colored-accents-on-a-green-gradient-background-mens-fashion-sport-shoe-air.jpg?s=612x612&w=0&k=20&c=h4PYQPT0vzv3QOgAHql4eSdbnfHdmgm5ewURKdzqk6c=", price: 99 },
+  { name: "Style", img: "https://media.istockphoto.com/id/1346003228/photo/sport-shoes-of-blue-on-isolated-white-background-with-clipping-path.jpg?s=612x612&w=0&k=20&c=4_GKfgbTyEVJKJHGYsr0TpOK7KmG2XcnyIh8dv5rzqE=", price:222 },
+  { name: "Walk", img: "https://media.istockphoto.com/id/2238058346/photo/male-sport-shoe.jpg?s=612x612&w=0&k=20&c=puHs8KYi9KJ1qTQskMVpKjkTsiuK2gF_i-H2VyzHTmI=", price: 54 },
+  { name: "Metro", img: "https://media.istockphoto.com/id/1308274455/photo/blue-sneakers-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=mNrdHQkWjTk8xxEn9Dst9C-ouTemFo-8dI5vpa1yfjk=", price: 89 },
+  { name: "Comfort", img: "https://media.istockphoto.com/id/1417090656/photo/white-leather-sneaker.jpg?s=612x612&w=0&k=20&c=mF0ZLSz0DKnuVgR1KEPhPnGV4xTvWB2R_zsWJIKoko0=", price: 276 }
+];
+
+document.write(
+  lifestyle.map(p => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card position-relative">
+        <span class="badge bg-warning text-dark badge-custom">Nuevo</span>
+        <img src="${p.img}" class="card-img-top" style="height:200px; object-fit:cover;" onerror="this.src='https://via.placeholder.com/400'">
+        <div class="card-body text-center">
+          <h6>Velocity ${p.name}</h6>
+          <p class="fw-bold">$${p.price.toFixed(2)}</p>
+          <button
+            class="btn btn-outline-danger w-100"
+            onclick="addToCart('Velocity ${p.name}', ${p.price})">
+            Añadir al Carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("")
+);
+</script>
+
+</div>
+</div>
+
+
+<div id="special" class="category">
+<div class="row g-4">
+<script>
+const special = [
+  { name: "X-Pro Elite", img: "https://media.istockphoto.com/id/1249496770/photo/running-shoes.jpg?s=612x612&w=0&k=20&c=b4MahNlk4LH6H1ksJApfnlQ5ZPM3KGhI5i_yqhGD9c4=" },
+  { name: "Olympic", img: "https://media.istockphoto.com/id/175537625/photo/sneakers-with-clipping-path.jpg?s=612x612&w=0&k=20&c=jfv13YfaYpAIzNlLY0e1dxVeizWsacok3klJqT9_GeM=" },
+  { name: "Limited", img: "https://media.istockphoto.com/id/1324847242/photo/pair-of-white-leather-trainers-on-white-background.jpg?s=612x612&w=0&k=20&c=2ebHfBhvCJ9_y4YzRsUqi0SeVWX-oqraGTBCZ9lmFOQ=" },
+  { name: "Gold", img: "https://media.istockphoto.com/id/1471122805/photo/pair-of-yellow-sneakers-on-yellow-background-copy-space.jpg?s=612x612&w=0&k=20&c=BxoQVxQMfjSGBxAlcqHVIHjKOqiVnnwbelmvs9-Xq6k=" },
+  { name: "Carbon", img: "https://media.istockphoto.com/id/956501428/photo/sport-shoes-on-isolated-white-background.jpg?s=612x612&w=0&k=20&c=BdklqnfGUvf02-2CxYsw-AnrbE3e-B5zhE9JQILEEW4=" },
+  { name: "Champion", img: "https://media.istockphoto.com/id/185246744/photo/sports-shoe.jpg?s=612x612&w=0&k=20&c=d3KKioU6TLO_iyUdA0f-1BxKxBByR_8tU0I6FpMZzX8=" },
+  { name: "Prime X", img: "https://media.istockphoto.com/id/1344752596/photo/pair-of-blue-sport-shoes-on-isolated-on-white-background-with-clipping-path-blank-new.jpg?s=612x612&w=0&k=20&c=OL161juxHo_Sf4RBaQFLhAwXEIOEEg6fcTJEvJDFT5A=" },
+  { name: "Ultra Elite", img: "https://media.istockphoto.com/id/623270836/photo/modern-sport-shoes.jpg?s=612x612&w=0&k=20&c=D7xOiyV3TMQgUuIqlVvutPo49gyMG9f5U82mcvuDc0Y=" },
+  { name: "Speed X", img: "https://media.istockphoto.com/id/181849671/photo/isolated-shot-of-walking-yellow-sneaker-on-white-background.jpg?s=612x612&w=0&k=20&c=ngyLWk34BI3vOzPwcGGzqJkG4a7QMnGTawqqGg_k2oc=" },
+  { name: "Carbon Fly", img: "https://media.istockphoto.com/id/2184177829/photo/stylish-pair-of-womens-sneakers-with-a-label-a-place-for-your-logo.jpg?s=612x612&w=0&k=20&c=tczxE57eKBQgsrehQvEpLCfKj_C4ks_lYypjFEABg8U=" },
+  { name: "Legend", img: "https://media.istockphoto.com/id/1430275451/photo/green-shoes-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=h1vw73B4Gno41FbbCiFBS90wjIRB9gCBXQ2AsfW0ukM=" },
+  { name: "Pro Max", img: "https://media.istockphoto.com/id/1378754627/photo/low-angle-bottom-view-of-sports-running-and-fitness-shoe-sneaker-on-orange-background.jpg?s=612x612&w=0&k=20&c=65E4slPBw3VWEEPdWRzAbBLbsdVBM2Bg0K1jKtIkXKE=" }
+];
+
+document.write(
+  special.map(p => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card position-relative" style="opacity: 0.85;">
+        <span class="badge bg-dark badge-custom">Próximamente</span>
+        <img src="${p.img}" class="card-img-top" style="height:200px; object-fit:cover; filter: grayscale(40%);" onerror="this.src='https://via.placeholder.com/400'">
+        <div class="card-body text-center">
+          <h6 class="text-muted">Velocity ${p.name}</h6>
+          
+          <p class="fw-bold text-danger mt-3">COMING SOON</p>
+          
+          <button class="btn btn-secondary w-100" disabled>
+            No disponible
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("")
+);
+</script>
+
+</div>
+</div>
+
+</section>
+
+
+<script>
+function showCategory(id) {
+  document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.btn-outline-danger, .btn-danger').forEach(b=>{
+    b.classList.remove('btn-danger');
+    b.classList.add('btn-outline-danger');
+  });
+
+  event.target.classList.remove('btn-outline-danger');
+  event.target.classList.add('btn-danger');
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Tu Carrito</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <ul id="cart-items" class="list-group mb-3"></ul>
+        <h5 class="text-end">Total: $<span id="cart-total">0.00</span></h5>
+      </div>
+
+      <div class="modal-footer">
+    <button class="btn btn-outline-danger" style="border-radius: 0;" onclick="clearCart()">Vaciar Carrito</button>
+    <button id="btn-finalizar" class="btn btn-danger" style="border-radius: 0;" onclick="procesarCompra()">
+        Finalizar Compra
+    </button>
+</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartUI();
+}
+
+function addToCart(name, price) {
+  const allProducts = [...running, ...training, ...lifestyle, ...special];
+  const productData = allProducts.find(p => `Velocity ${p.name}` === name);
+  const imageUrl = productData ? productData.img : 'https://via.placeholder.com/50';
+
+  const item = cart.find(p => p.name === name);
+
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({ name, price: parseFloat(price), qty: 1, img: imageUrl });
+  }
+
+  saveCart();
+}
+
+function updateCartUI() {
+  const cartItems = document.getElementById("cart-items");
+  const cartCount = document.getElementById("cart-count");
+  const cartTotal = document.getElementById("cart-total");
+
+  cartItems.innerHTML = "";
+  let total = 0;
+  let count = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    count += item.qty;
+
+    cartItems.innerHTML += `
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <img src="${item.img}" alt="${item.name}" 
+               style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px; margin-right: 15px;"
+               onerror="this.src='https://via.placeholder.com/50'">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small class="text-muted">$${item.price} x ${item.qty}</small>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${index})">
+          <i class="bi bi-trash"></i> ✖
+        </button>
+      </li>
+    `;
+  });
+
+  cartTotal.textContent = total.toFixed(2);
+  cartCount.textContent = count;
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  saveCart();
+}
+
+function clearCart() {
+  cart = []; 
+  localStorage.removeItem("cart"); 
+  updateCartUI(); 
+}
+
+document.addEventListener("DOMContentLoaded", updateCartUI);
+function procesarCompra() {
+  if (cart.length === 0) return;
+
+  const btn = document.getElementById("btn-finalizar");
+  const modalBody = document.querySelector("#cartModal .modal-body");
+  const modalFooter = document.querySelector("#cartModal .modal-footer");
+
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Procesando...`;
+
+  setTimeout(() => {
+
+    cart = []; 
+    localStorage.removeItem("cart");
+
+
+    updateCartUI(); 
+
+
+    modalBody.innerHTML = `
+      <div class="text-center py-4">
+        <img src="https://cdn-icons-png.flaticon.com/512/5290/5290058.png" width="100" class="mb-3">
+        <h2 class="fw-bold">¡Gracias por su compra!</h2>
+        <p class="text-secondary">Su pedido de Velocity Run está en camino.</p>
+        <p class="small text-muted">El carrito ha sido vaciado.</p>
+      </div>
+    `;
+    modalFooter.style.display = "none";
+
+    setTimeout(() => {
+      const modalInstance = bootstrap.Modal.getInstance(document.getElementById('cartModal'));
+      modalInstance.hide();
+      
+      setTimeout(() => {
+        modalFooter.style.display = "flex";
+        updateCartUI(); 
+      }, 500);
+    }, 3000);
+  }, 2000);
+}
+</script>
+
+<section class="py-5 text-white" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&w=1600&fit=crop'); background-attachment: fixed; background-size: cover;">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <img src="https://plus.unsplash.com/premium_photo-1661869761284-3b4c11a8a4bd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y29ycmVkb3JhJTIwb2xpbXBpY2F8ZW58MHx8MHx8fDA%3D" 
+             alt="Camila Torres" 
+             class="img-fluid rounded-circle border border-4 border-danger shadow-lg" 
+             style="width: 300px; height: 300px; object-fit: cover;">
+      </div>
+      <div class="col-md-6">
+        <h5 class="text-danger fw-bold text-uppercase mb-3">Testimonio de Élite</h5>
+        <h2 class="display-5 fw-bold mb-4">Camila Torres</h2>
+        <p class="fs-4 text-warning">Campeona Olímpica 800m</p>
+        <blockquote class="blockquote fs-3 italic mb-4">
+          “Desde que uso las Velocity X-Pro, siento que vuelo en cada zancada. Comodidad, ligereza y potencia en un solo paso.”
+        </blockquote>
+        <a href="#special" class="btn btn-danger btn-lg px-5 shadow" onclick="showCategory('special')">
+          Descubre la Edición Especial Velocity X-Pro
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark text-white pt-5 pb-3">
+  <div class="container text-center">
+    
+    <div class="bg-danger py-3 mb-5 shadow mx-auto" style="max-width: 700px; border-radius: 0;">
+      <h4 class="mb-0 fw-bold">🚀 Únete a los más de 10,000 corredores que confían en Velocity.</h4>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-6 text-lg-start">
+        <h3 class="fw-bold text-uppercase">Newsletter Signup</h3>
+        <p class="text-secondary">Recibe lanzamientos exclusivos y promociones de primera línea.</p>
+        <div class="input-group mb-3" style="max-width: 450px;">
+          <input type="email" class="form-control" placeholder="Tu correo electrónico" style="border-radius: 0;">
+          <button class="btn btn-danger px-4" type="button" style="border-radius: 0;">Suscribirse</button>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-lg-end">
+        <h3 class="fw-bold mb-4 text-uppercase">Nuestra Comunidad</h3>
+        <div class="d-flex justify-content-lg-end justify-content-center gap-3">
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn btn-outline-light px-3 py-2" style="border-radius: 0;">
+            <i class="bi bi-instagram"></i> Instagram
+          </a>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn btn-outline-light px-3 py-2" style="border-radius: 0;">
+            <i class="bi bi-tiktok"></i> TikTok
+          </a>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn btn-outline-light px-3 py-2" style="border-radius: 0;">
+            <i class="bi bi-youtube"></i> YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-secondary">
+    <p class="text-secondary small mt-3">© 2026 Velocity Run. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
